@@ -1,0 +1,50 @@
+{
+  "name": "alucify-appgraph-context",
+  "displayName": "Alucify AppGraph Context",
+  "description": "Concept-testing VS Code extension for semantic context with realistic dummy AppGraph insights.",
+  "version": "0.0.1",
+  "publisher": "alucify",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:alucify.showSemanticContext"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "alucify.showSemanticContext",
+        "title": "Alucify: Show Semantic Context",
+        "category": "Alucify"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "alucify.showSemanticContext",
+          "when": "editorTextFocus",
+          "group": "navigation@10"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "alucify.showSemanticContext",
+          "when": "editorTextFocus"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.6.3"
+  }
+}
